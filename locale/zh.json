@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "WorkBuddy2API Hub",
+    "description": "同步本地 workbuddy2api-hub 的模型、额度与用量到 DSH。",
+    "detail": "docs/DETAIL.md"
+  }
+}
