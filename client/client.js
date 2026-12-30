@@ -29,13 +29,13 @@ window.__ModuleLoader__.load({
      */
     let primitives = null
     try {
-      primitives = require('@deepseek-ai/dsh-client-ui-primitives')
+      primitives = require('@deepseek-ai/dsh-client-ui-primitives/client')
     } catch {
       primitives = null
     }
 
     const NS = 'workbuddy2api-hub'
-    const API_BASE = 'workbuddy2api-hub/api/'
+    const API_BASE = '/workbuddy2api-hub/api/'
     const POLL_MS = 15000
     const API_TIMEOUT_MS = 15000
 
@@ -803,7 +803,7 @@ window.__ModuleLoader__.load({
       const Component = primitives?.Button
       const { primary, children, ...rest } = props
       if (typeof Component === 'function') {
-        return h(Component, { ...rest, variant: primary ? 'primary' : 'secondary' }, children)
+        return h(Component, { ...rest, variant: primary ? 'primary' : 'ghost' }, children)
       }
       return h('button', { ...rest, type: 'button', style: primary ? styles.buttonPrimary : styles.button }, children)
     }
@@ -1909,8 +1909,6 @@ window.__ModuleLoader__.load({
               id: 'workbuddy-hub',
               order: 46,
               label: () => t('nav'),
-              locale: NS,
-              inject: () => ({ t }),
             },
             (props) => h(HubPanel, { ...props, t }),
           ),
@@ -1925,8 +1923,6 @@ window.__ModuleLoader__.load({
               id: 'workbuddy-hub-quota',
               order: 51,
               label: () => t('footerLabel'),
-              locale: NS,
-              inject: () => ({ t }),
             },
             (props) => h(HubFooter, { ...props, t }),
           ),

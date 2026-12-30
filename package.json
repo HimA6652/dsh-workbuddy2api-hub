@@ -1,6 +1,6 @@
 {
   "name": "dsh-workbuddy2api-hub",
-  "version": "1.4.1",
+  "version": "1.5.0",
   "description": "workbuddy2api-hub 集成：接入本地 hub 面板，同步模型（配额/上下文/思考档位）、实时额度与用量，支持服务地址与 pwd 配置",
   "type": "module",
   "main": "lib/index.js",
@@ -45,14 +45,21 @@
         "@deepseek-ai/dsh-client-locale",
         "@deepseek-ai/dsh-client-ui-settings"
       ],
-      "platform": "web"
+      "platform": "web",
+      "external": [
+        "react",
+        "@deepseek-ai/dsh-client-ui-primitives/client",
+        "@deepseek-ai/dsh-client-ui-slots/client"
+      ]
     }
   },
   "exports": {
     ".": "./lib/index.js",
     "./client": "./client/client.js",
     "./cordis.patch.yml": "./cordis.patch.yml",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
   },
   "files": [
     "lib/index.js",
@@ -61,18 +68,22 @@
     "cordis.patch.yml",
     "README.md",
     "LICENSE",
-    "CHANGELOG.md"
+    "CHANGELOG.md",
+    "locale/*.json",
+    "docs/DETAIL.md",
+    "icon.svg"
   ],
   "publishConfig": {
     "access": "public",
     "registry": "https://registry.npmjs.org/"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "^4.0.2",
-    "@deepseek-ai/dsh-credentials": ">=0.2.0-rc.1 <0.2.1-0 || >=0.2.1-alpha.1 <0.3.0-0",
-    "@deepseek-ai/dsh-host-webserver": ">=0.2.0-rc.1 <0.2.1-0 || >=0.2.1-alpha.1 <0.3.0-0",
-    "@deepseek-ai/dsh-llm-pi-ai": ">=0.2.0-rc.1 <0.2.1-0 || >=0.2.1-alpha.1 <0.3.0-0",
-    "@deepseek-ai/dsh-settings": ">=0.2.0-rc.1 <0.2.1-0 || >=0.2.1-alpha.1 <0.3.0-0"
+    "@deepseek-ai/cordis": "~4.3.0",
+    "@deepseek-ai/dsh-config-editor": "0.4.0-rc.2",
+    "@deepseek-ai/dsh-credentials": "0.4.0-rc.2",
+    "@deepseek-ai/dsh-host-webserver": "0.4.0-rc.2",
+    "@deepseek-ai/dsh-llm-pi-ai": "0.4.0-rc.2",
+    "@deepseek-ai/dsh-settings": "0.4.0-rc.2"
   },
   "peerDependenciesMeta": {
     "@deepseek-ai/dsh-credentials": {
@@ -92,6 +103,7 @@
     }
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=24.22.3",
+    "dsh": "^0.4.0-rc.2"
   }
 }

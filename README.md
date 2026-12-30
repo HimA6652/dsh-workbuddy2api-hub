@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/HimA6652/dsh-workbuddy2api-hub/actions/workflows/ci.yml/badge.svg)](https://github.com/HimA6652/dsh-workbuddy2api-hub/actions/workflows/ci.yml)
 [![npm](https://img.shields.io/npm/v/dsh-workbuddy2api-hub)](https://www.npmjs.com/package/dsh-workbuddy2api-hub)
-[![node](https://img.shields.io/badge/node-20%20%7C%2022%20%7C%2024-informational)](https://nodejs.org)
+[![node](https://img.shields.io/badge/node-24.22.3%2B-informational)](https://nodejs.org)
 [![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 把本地跑的 [workbuddy2api-hub](https://github.com/ardeyouxipianyi/workbuddy2api-hub) 接进 DSH 桌面端：hub 上的模型直接出现在模型选择器里（带上下文窗口、图片输入、思考档位），侧边栏底部常驻一个徽标显示余额和今日/本周用量。
@@ -15,6 +15,17 @@
 | 适用 DSH | 桌面端 profile。`@deepseek-ai/*` 全部是 `peerDependencies`，由 DSH 自己提供，不随包安装 |
 | 与本项目的关系 | 客户端插件。只读 hub 的管理接口和 `/v1/models`，不调任何写入接口 |
 | 运行时依赖 | 无。没有打包步骤，`client/client.js` 就是可直接加载的 `__ModuleLoader__` bundle |
+
+
+## DSH 0.4 兼容性
+
+本项目已适配 DSH `0.4.0-rc.2`（Node.js ≥ 24.22.3）：
+
+- 模型路由写入改用 DSH 0.4 的 volatile 配置接口（`settings.mutate` / `configEditor.edit`），读取已存在的 providers 时从 `configEditor.configuration()` 获取；
+- 插件 HTTP 路由声明 `auth: 'anonymous'`，并继续通过本机回环与同源写检查保护写接口；
+- 客户端 bundle 声明 `dsh.client.external`，使用 `@deepseek-ai/dsh-client-ui-primitives/client` 并移除旧插槽注册选项；
+- 状态目录优先使用 `DSH_PROFILE_DIR`；
+- 插件清单声明 `engines.dsh: ^0.4.0-rc.2`，并补充中英文 locale、详情文档与图标。
 
 ---
 
@@ -37,7 +48,7 @@
 
 ## 安装
 
-前置：Node.js ≥ 20；本地 `workbuddy2api-hub` 已启动，浏览器能打开 `http://127.0.0.1:8788`；DSH 桌面端能正常打开。
+前置：Node.js ≥ 24.22.3、DSH ≥ 0.4.0-rc.2；本地 `workbuddy2api-hub` 已启动，浏览器能打开 `http://127.0.0.1:8788`；DSH 桌面端能正常打开。
 
 装好了 DSH CLI 的机器上一条命令（本包声明了 `dsh.bundle`，安装时不需要构建）：
 
@@ -45,7 +56,7 @@
 dsh plugin --profile desktop add dsh-workbuddy2api-hub
 ```
 
-然后重启 DSH。重启后进 **设置 → workbuddy2api-hub**，确认地址与密码 → 「测试连接」→「保存并刷新」，模型会出现在 **设置 → 模型**，provider 名 `workbuddy2api-hub`。
+安装后刷新页面（已启用 HMR 时无需重启；否则重启 DSH）后进 **设置 → workbuddy2api-hub**，确认地址与密码 → 「测试连接」→「保存并刷新」，模型会出现在 **设置 → 模型**，provider 名 `workbuddy2api-hub`。
 
 ### 其他安装方式
 
@@ -75,7 +86,7 @@ node scripts/install-local.mjs  # 挂进 ~/.dsh/profiles/desktop
 
 把 `/v1/models` 写进 `llm-pi-ai` 的 `providers.workbuddy2api-hub`，每个模型带上 `contextWindow` / `maxTokens` / 图片输入 / 思考档位。按模型名排序（不区分大小写、数字按数值），设置页表格与写进 DSH 的顺序一致。模型名后面直接带网关倍率（`GLM-5.1 ×0.79`），免费模型标 `Free`——倍率写不进名字，选择器里就看不见。
 
-模型下架先进宽限期（默认 24 小时，可一键立即移除），回来能复活；内容没变就不写配置，避免每次轮询都触发一次配置更新；配置冲突自动重取 revision 重试。
+模型下架先进宽限期（默认 24 小时，可一键立即移除），回来能复活；内容没变就不写配置，避免每次轮询都触发一次配置更新；模型写入使用 DSH 0.4 的 volatile 配置编辑接口（settings.mutate / configEditor.edit）。
 
 ### 多 key
 
